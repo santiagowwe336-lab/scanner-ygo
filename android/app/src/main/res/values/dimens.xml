@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Altura do painel sem pergunta aberta. A câmera termina onde ele começa e não muda de tamanho:
+         com uma pergunta, o painel cresce por cima dela. -->
+    <dimen name="panel_base">248dp</dimen>
+    <dimen name="panel_over">16dp</dimen>
+</resources>

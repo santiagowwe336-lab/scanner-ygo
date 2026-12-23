@@ -1,0 +1,19 @@
+# Chave de assinatura: nunca publicar
+*.jks
+keystore.properties
+local.properties
+
+# Baixados ou refeitos por build_index.py
+data/cache/
+data/images/
+data/anterior_*
+varredura_*.csv
+cartas_faltando.csv
+
+# Do computador de cada pessoa
+.venv/
+.vscode/
+__pycache__/
+
+# O APK vai em Releases
+*.apk

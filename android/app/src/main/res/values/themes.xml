@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ScannerYGO" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
+        <item name="colorPrimaryContainer">@color/accent_soft</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_soft</item>
+        <item name="colorPrimaryInverse">#FF7A5500</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@color/on_accent</item>
+        <item name="colorSecondaryContainer">@color/accent_soft</item>
+        <item name="colorOnSecondaryContainer">@color/on_accent_soft</item>
+        <item name="colorTertiary">@color/warn</item>
+        <item name="colorOnTertiary">@color/on_warn</item>
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">#FF3A0906</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="colorOnBackground">@color/text</item>
+        <item name="colorSurface">@color/panel</item>
+        <item name="colorOnSurface">@color/text</item>
+        <item name="colorSurfaceVariant">@color/panel_high</item>
+        <item name="colorOnSurfaceVariant">@color/muted</item>
+        <item name="colorSurfaceInverse">#FFE6E6EC</item>
+        <item name="colorOnSurfaceInverse">#FF1C1C22</item>
+        <item name="colorSurfaceContainerLowest">@color/bg</item>
+        <item name="colorSurfaceContainerLow">@color/panel</item>
+        <item name="colorSurfaceContainer">@color/panel</item>
+        <item name="colorSurfaceContainerHigh">@color/panel_high</item>
+        <item name="colorSurfaceContainerHighest">@color/panel_high</item>
+        <item name="colorOutline">#FF6D6D7B</item>
+        <item name="colorOutlineVariant">@color/line</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="bottomSheetDialogTheme">@style/Theme.ScannerYGO.Sheet</item>
+    </style>
+
+    <style name="Theme.ScannerYGO.Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.ScannerYGO.Sheet</item>
+        <item name="enableEdgeToEdge">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Widget.ScannerYGO.Sheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/panel</item>
+        <item name="android:maxWidth">640dp</item>
+    </style>
+
+    <!-- Botão redondo sobre a câmera. -->
+    <style name="Widget.ScannerYGO.Tool" parent="Widget.Material3.Button.IconButton.Filled.Tonal">
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="backgroundTint">@color/tool_bg</item>
+        <item name="iconTint">@color/tool_icon</item>
+        <item name="android:textColor">@color/tool_icon</item>
+    </style>
+
+    <!-- Ação do painel: ícone e palavra. -->
+    <style name="Widget.ScannerYGO.Action" parent="Widget.Material3.Button.TextButton.Icon">
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textSize">14sp</item>
+        <!-- Em tela estreita ou com letra grande, a palavra encolhe em vez de ser cortada. -->
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeMinTextSize">9sp</item>
+        <item name="autoSizeMaxTextSize">14sp</item>
+        <item name="autoSizeStepGranularity">0.5sp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">6dp</item>
+        <item name="iconSize">20dp</item>
+    </style>
+
+    <!-- Resposta ou filtro. O toque vale numa altura de 48dp, maior que a do desenho. -->
+    <style name="Widget.ScannerYGO.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="chipMinHeight">38dp</item>
+    </style>
+
+    <style name="Text.Name" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- O código da edição: estreito, como o impresso na carta. -->
+    <style name="Text.Code" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">sans-serif-condensed-medium</item>
+        <item name="android:fontFamily">sans-serif-condensed-medium</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="Text.Detail" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Text.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+</resources>

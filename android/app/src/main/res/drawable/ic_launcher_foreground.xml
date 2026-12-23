@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- carta -->
+    <path
+        android:fillColor="#FFB0723A"
+        android:pathData="M42,33 h24 a3,3 0 0 1 3,3 v36 a3,3 0 0 1 -3,3 h-24 a3,3 0 0 1 -3,-3 v-36 a3,3 0 0 1 3,-3 z" />
+    <!-- nome -->
+    <path
+        android:fillColor="#FFF1E3C2"
+        android:pathData="M43,36 h17 v3 h-17 z" />
+    <!-- arte -->
+    <path
+        android:fillColor="#FF3B7CC4"
+        android:pathData="M43,41 h22 v19 h-22 z" />
+    <!-- caixa de texto -->
+    <path
+        android:fillColor="#FFF1E3C2"
+        android:pathData="M43,63 h22 v9 h-22 z" />
+    <!-- cantos do scanner -->
+    <path
+        android:strokeColor="#FFE0A526"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M33,38 v-8 h8 M75,38 v-8 h-8 M33,70 v8 h8 M75,70 v8 h-8" />
+    <!-- linha de leitura -->
+    <path
+        android:strokeColor="#FFFFD37A"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M31,54 h46" />
+</vector>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/share"
+        android:icon="@drawable/ic_share"
+        android:title="@string/share_sheet"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/sort"
+        android:icon="@drawable/ic_sort"
+        android:title="@string/sort"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/update_values"
+        android:title="@string/update_values" />
+    <item
+        android:id="@+id/save_as"
+        android:title="@string/save_sheet" />
+    <item
+        android:id="@+id/new_batch"
+        android:title="@string/new_batch" />
+    <item
+        android:id="@+id/copies"
+        android:title="@string/copies" />
+    <item
+        android:id="@+id/bring"
+        android:title="@string/bring" />
+</menu>

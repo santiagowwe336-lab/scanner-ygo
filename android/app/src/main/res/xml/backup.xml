@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O que não vai nas cópias de segurança do Android: a chave de acesso ao MYP Cards, que é pessoal, e os
+     preços, que são consultados de novo. Do Android 12 em diante; antes dele, backup_old.xml. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="myp.xml" />
+        <exclude domain="file" path="precos.tsv" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="myp.xml" />
+        <exclude domain="file" path="precos.tsv" />
+    </device-transfer>
+</data-extraction-rules>

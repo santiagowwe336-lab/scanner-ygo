@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Scanner YGO</string>
+    <string name="cancel">Cancelar</string>
+    <string name="back">Voltar</string>
+    <string name="save">Salvar</string>
+    <string name="undo">Desfazer</string>
+    <string name="delete">Excluir</string>
+    <string name="edit">Editar</string>
+    <string name="selected">Selecionada</string>
+    <string name="understood">Entendi</string>
+    <plurals name="cards">
+        <item quantity="one">%d carta</item>
+        <item quantity="many">%d cartas</item>
+        <item quantity="other">%d cartas</item>
+    </plurals>
+
+    <string name="no_cards">nenhuma carta</string>
+
+    <!-- Escanear -->
+    <string name="loading">Carregando a base de cartas…</string>
+    <string name="load_failed">Não consegui carregar a base de cartas: %s</string>
+    <string name="retry">Tentar de novo</string>
+    <string name="camera">Câmera. Toque na carta para focar.</string>
+    <string name="camera_needed">O scanner precisa da câmera para ver as cartas.</string>
+    <string name="allow_camera">Permitir a câmera</string>
+    <string name="camera_failed">Não consegui abrir a câmera: %s</string>
+    <string name="camera_in_use">Outro app está usando a câmera. Feche-o e tente de novo.</string>
+    <string name="camera_disabled">A câmera está desativada neste celular.</string>
+    <string name="camera_do_not_disturb">O modo Não perturbe está bloqueando a câmera. Desative-o e tente de novo.</string>
+    <string name="camera_error">A câmera parou de funcionar (erro %d). Tente de novo ou reinicie o celular.</string>
+    <string name="no_camera">Sem câmera</string>
+    <string name="torch">Lanterna</string>
+    <string name="zoom">Zoom de %s. Toque para mudar.</string>
+    <string name="pause">Pausar</string>
+    <string name="resume">Continuar</string>
+    <string name="find">Buscar</string>
+    <string name="save_now">Salvar já</string>
+    <string name="nothing_yet">Encaixe uma carta na moldura. Ela é salva sozinha, e aparece aqui para você conferir.</string>
+    <string name="one_more">+1 cópia</string>
+    <string name="later">Depois</string>
+    <string name="see_all">Ver todas (%d)</string>
+    <string name="collection">Coleção</string>
+    <string name="to_check">%d a conferir</string>
+    <string name="unreadable_title">Não consegui ler a coleção</string>
+    <string name="unreadable">O arquivo da coleção está danificado. Guardei-o como %s e comecei outro, vazio. As cópias de cada dia continuam em Coleção, no menu, em Cópias e levas.</string>
+    <string name="review_title">A base ganhou raridades</string>
+    <plurals name="review">
+        <item quantity="one">%d carta da coleção é de uma edição que agora tem mais raridades na base. Marcar para você conferir?</item>
+        <item quantity="many">%d cartas da coleção são de edições que agora têm mais raridades na base. Marcar para você conferir?</item>
+        <item quantity="other">%d cartas da coleção são de edições que agora têm mais raridades na base. Marcar para você conferir?</item>
+    </plurals>
+    <string name="review_mark">Marcar para conferir</string>
+    <string name="review_skip">Deixar como estão</string>
+
+    <!-- Buscar carta e edição -->
+    <string name="which_card">Qual é a carta?</string>
+    <string name="card_hint">Nome da carta</string>
+    <string name="card_help">Em português, inglês ou outro idioma do TCG. Basta o começo das palavras.</string>
+    <string name="card_guesses">Lembram a carta que está na câmera. Se for outra, digite o nome.</string>
+    <string name="no_card_found">Nenhuma carta do TCG com esse nome.</string>
+    <string name="old_name">Nome antigo: %s</string>
+    <string name="which_edition">Edição de %s</string>
+    <string name="edition_hint">Código ou nome da coleção</string>
+    <string name="edition_help">O código fica logo abaixo da arte, à direita. Nas de Pêndulo, embaixo, à esquerda.</string>
+    <string name="set_year">%1$s, %2$s</string>
+    <string name="use_code">Usar este código mesmo assim</string>
+    <string name="change_to_this">Trocar para esta carta, com o código %s</string>
+
+    <!-- Editar -->
+    <string name="change_card">Trocar carta</string>
+    <string name="edition">Edição</string>
+    <string name="language">Idioma</string>
+    <string name="rarity">Raridade</string>
+    <string name="unknown_card">Carta não identificada</string>
+    <string name="unknown_edition">Edição não identificada</string>
+    <string name="choose_edition">Toque para escolher</string>
+    <string name="original_or_reprint">original ou reimpressão?</string>
+    <string name="missing_edition">falta a edição</string>
+    <string name="missing_edition_rarity">falta a edição e a raridade</string>
+    <string name="missing_language">falta o idioma</string>
+    <string name="missing_rarity">falta a raridade</string>
+    <string name="rarity_options">%d raridades possíveis</string>
+    <string name="other_rarity">Outra raridade…</string>
+    <string name="no_rarity_known">A base não tem a raridade desta edição.</string>
+
+    <!-- Valor estimado. A API do MYP Cards exige: onde aparece um preço, está escrito que é de lá, com um link. -->
+    <string name="value">Valor estimado</string>
+    <string name="source">no MYP\u00A0Cards</string>
+    <string name="range">%1$s a %2$s</string>
+    <string name="at_least">a partir de %s</string>
+    <string name="no_offer">Sem anúncio</string>
+    <string name="only">só %s</string>
+    <string name="only_language">em %s</string>
+    <string name="only_rarity">como %s</string>
+    <string name="only_used">usada (%s)</string>
+    <string name="price_searching">Buscando o valor no MYP Cards…</string>
+    <string name="price_offline">Sem internet para buscar o valor.</string>
+    <string name="price_limited">O MYP Cards pediu uma pausa. O valor vem em instantes.</string>
+    <string name="price_no_answer">O MYP Cards não respondeu. Vou tentar de novo.</string>
+    <string name="value_why">Menor preço à venda no MYP Cards em %1$s, de uma carta %2$s.</string>
+    <string name="value_new">NM</string>
+    <string name="value_new_language">NM em %s</string>
+    <string name="value_no_language">Não há NM em %s.</string>
+    <string name="value_no_new">Não há NM à venda.</string>
+    <string name="value_rarity">O anúncio diz %s.</string>
+    <string name="value_range">Menores preços de NM no MYP Cards em %s, conforme a coleção ou a raridade.</string>
+    <string name="value_none">Em %s não havia uma NM à venda no MYP Cards, nesta edição e raridade.</string>
+    <string name="value_open">Escolha a edição para saber o valor.</string>
+    <string name="see_page">Ver no MYP Cards</string>
+    <string name="no_browser">Não achei um navegador para abrir %s</string>
+
+    <!-- Coleção -->
+    <string name="row_no_offer">sem anúncio</string>
+    <string name="row_searching">a buscar</string>
+    <plurals name="sum_source">
+        <item quantity="one">%d carta, pelo menor preço no MYP\u00A0Cards</item>
+        <item quantity="many">%d cartas, pelo menor preço no MYP\u00A0Cards</item>
+        <item quantity="other">%d cartas, pelo menor preço no MYP\u00A0Cards</item>
+    </plurals>
+    <string name="sum_ranges">Menores preços no MYP\u00A0Cards</string>
+    <string name="sum_out">Fora da soma: %s.</string>
+    <string name="sum_none">%d sem anúncio</string>
+    <plurals name="prices_missing">
+        <item quantity="one">Buscando o valor de %d carta.</item>
+        <item quantity="many">Buscando o valor de %d cartas.</item>
+        <item quantity="other">Buscando o valor de %d cartas.</item>
+    </plurals>
+    <string name="prices_updating">Atualizando os valores.</string>
+    <string name="prices_time">Leva uns %d min com o app aberto.</string>
+    <string name="prices_faster">Com uma chave de acesso gratuita, uns %d min: veja em Ajustes.</string>
+    <string name="prices_offline">Sem internet. Os valores que faltam vêm quando ela voltar.</string>
+    <string name="prices_limited">O MYP Cards pediu uma pausa. A busca continua em um minuto.</string>
+    <string name="prices_refused">O MYP Cards recusou as consultas. Nova tentativa em meia hora.</string>
+    <string name="prices_no_answer">O MYP Cards não respondeu. Vou tentar de novo em instantes.</string>
+    <string name="update_values">Atualizar valores</string>
+    <string name="values_fresh">Os valores têm menos de uma hora.</string>
+    <string name="filter_hint">Nome, código, idioma ou raridade</string>
+    <string name="show_all">Todas (%d)</string>
+    <string name="show_pending">A conferir (%d)</string>
+    <string name="empty_collection">A coleção está vazia.</string>
+    <string name="nothing_pending">Nada a conferir: todas as cartas têm os quatro dados.</string>
+    <string name="nothing_found">Nenhuma carta com “%s”.</string>
+    <string name="scan_cards">Escanear cartas</string>
+    <string name="sort">Ordenar</string>
+    <string name="sort_recent">Mais recentes primeiro</string>
+    <string name="sort_oldest">Mais antigas primeiro</string>
+    <string name="sort_name">Nome</string>
+    <string name="sort_edition">Edição</string>
+    <string name="sort_value">Valor, do maior ao menor</string>
+    <string name="select_all">Selecionar todas</string>
+    <string name="share_sheet">Compartilhar planilha</string>
+    <string name="save_sheet">Salvar planilha em…</string>
+    <string name="sheet_saved">Planilha salva.</string>
+    <string name="sheet_file" translatable="false">colecao_yugioh.csv</string>
+    <string name="sheet_subject">Coleção de Yu-Gi-Oh!</string>
+    <string name="no_target">não consegui abrir o arquivo</string>
+    <string name="failed">Não deu certo: %s</string>
+    <string name="pending_title">Ainda há dados a conferir</string>
+    <plurals name="pending_text">
+        <item quantity="one">%d carta está sem algum dado ou com uma escolha em aberto, e vai assim para a planilha.</item>
+        <item quantity="many">%d cartas estão sem algum dado ou com uma escolha em aberto, e vão assim para a planilha.</item>
+        <item quantity="other">%d cartas estão sem algum dado ou com uma escolha em aberto, e vão assim para a planilha.</item>
+    </plurals>
+    <string name="pending_check">Conferir</string>
+    <string name="pending_go">Continuar assim</string>
+    <string name="waiting_title">A busca dos valores não terminou</string>
+    <plurals name="waiting_text">
+        <item quantity="one">%d carta ainda está sem o valor estimado, e vai assim para a planilha.</item>
+        <item quantity="many">%d cartas ainda estão sem o valor estimado, e vão assim para a planilha.</item>
+        <item quantity="other">%d cartas ainda estão sem o valor estimado, e vão assim para a planilha.</item>
+    </plurals>
+    <string name="waiting_wait">Esperar</string>
+    <string name="new_batch">Começar nova leva</string>
+    <plurals name="new_batch_text">
+        <item quantity="one">%d carta sai da lista e fica guardada em Cópias e levas. A coleção recomeça vazia.</item>
+        <item quantity="many">%d cartas saem da lista e ficam guardadas em Cópias e levas. A coleção recomeça vazia.</item>
+        <item quantity="other">%d cartas saem da lista e ficam guardadas em Cópias e levas. A coleção recomeça vazia.</item>
+    </plurals>
+    <string name="new_batch_go">Começar</string>
+    <string name="copies">Cópias e levas</string>
+    <string name="no_copies">Ainda não há cópias. O app guarda uma por dia de uso e uma de cada leva encerrada.</string>
+    <string name="copy_batch">Leva de %1$s (%2$s)</string>
+    <string name="copy_day">Cópia de %1$s (%2$s)</string>
+    <string name="copy_damaged">não consigo ler</string>
+    <string name="copy_add">Somar à coleção</string>
+    <string name="copy_replace">Substituir a coleção</string>
+    <string name="bring">Importar planilha</string>
+    <plurals name="bring_text">
+        <item quantity="one">A planilha tem %d carta. Somar à coleção ou substituir a atual? A atual fica guardada em Cópias e levas.</item>
+        <item quantity="many">A planilha tem %d cartas. Somar à coleção ou substituir a atual? A atual fica guardada em Cópias e levas.</item>
+        <item quantity="other">A planilha tem %d cartas. Somar à coleção ou substituir a atual? A atual fica guardada em Cópias e levas.</item>
+    </plurals>
+    <string name="bring_add">Somar</string>
+    <string name="bring_replace">Substituir</string>
+    <string name="bring_empty">Não achei cartas nessa planilha.</string>
+    <plurals name="brought">
+        <item quantity="one">%d carta importada</item>
+        <item quantity="many">%d cartas importadas</item>
+        <item quantity="other">%d cartas importadas</item>
+    </plurals>
+    <string name="changed_one">Alterada: %s</string>
+    <plurals name="changed">
+        <item quantity="one">%d carta alterada</item>
+        <item quantity="many">%d cartas alteradas</item>
+        <item quantity="other">%d cartas alteradas</item>
+    </plurals>
+    <plurals name="removed">
+        <item quantity="one">%d carta excluída</item>
+        <item quantity="many">%d cartas excluídas</item>
+        <item quantity="other">%d cartas excluídas</item>
+    </plurals>
+
+    <!-- Ajustes -->
+    <string name="settings">Ajustes</string>
+    <string name="sound">Som ao salvar</string>
+    <string name="vibrate">Vibrar ao salvar</string>
+    <string name="feedback_help">Um toque quando a carta está completa. Dois quando falta conferir algum dado.</string>
+    <string name="several_rarities">Edição com mais de uma raridade</string>
+    <string name="rarity_ask">Perguntar qual é</string>
+    <string name="rarity_common">Usar a mais comum</string>
+    <string name="rarity_help">A câmera não distingue o brilho da carta. Se escolher a mais comum, corrija as especiais em Editar.</string>
+    <string name="prices_on">Buscar no MYP Cards</string>
+    <string name="prices_help">É o menor preço à venda no MYP Cards de uma carta NM (em estado de nova) da mesma edição, raridade e idioma. Para buscá-lo, o app envia ao site só o nome da carta ou o código da edição.</string>
+    <string name="key">Chave de acesso</string>
+    <string name="key_none">Sem chave de acesso, a busca faz %1$d consultas por minuto. Com uma, são %2$d. Ela é gratuita: peça no site, com a sua conta do MYP Cards.</string>
+    <string name="key_saved">A chave está guardada neste celular e vale a partir da próxima busca.</string>
+    <string name="key_accepted">Chave aceita: a busca faz %d consultas por minuto.</string>
+    <string name="key_rejected">O MYP Cards não reconheceu a chave. Confira se ela foi copiada inteira.</string>
+    <string name="key_ask">Pedir chave</string>
+    <string name="key_type">Usar uma chave</string>
+    <string name="key_change">Trocar chave</string>
+    <string name="key_help">Cole a chave que o MYP Cards mostrou. Ela é pessoal e fica só neste celular.</string>
+    <string name="key_invalid">A chave não tem espaços nem acentos. Copie-a de novo.</string>
+    <string name="key_remove">Remover</string>
+    <string name="learned">Artes aprendidas</string>
+    <plurals name="learned_count">
+        <item quantity="one">O scanner aprendeu %d arte que não está na base, com uma carta que você mostrou.</item>
+        <item quantity="many">O scanner aprendeu %d artes que não estão na base, com cartas que você mostrou.</item>
+        <item quantity="other">O scanner aprendeu %d artes que não estão na base, com cartas que você mostrou.</item>
+    </plurals>
+    <string name="learned_none">Nenhuma ainda. Quando uma carta de arte desconhecida é identificada pelo texto ou por você, o scanner guarda a arte dela.</string>
+    <string name="forget">Esquecer as artes</string>
+    <string name="forget_go">Esquecer</string>
+    <string name="forget_text">Se uma delas foi aprendida errada, o scanner volta a reconhecer só as artes da base.</string>
+    <string name="diagnostics">Quando uma carta não escaneia</string>
+    <string name="diagnostics_help">O relatório mostra o que o scanner leu nas últimas cartas desde que o app abriu. Ele só sai do celular se você compartilhar.</string>
+    <string name="share_journal">Compartilhar relatório</string>
+    <string name="no_journal">Escaneie algumas cartas antes: o relatório está vazio.</string>
+    <string name="about">Sobre</string>
+    <string name="about_app">Versão %s</string>
+    <string name="about_base">Base de %1$s: %2$s cartas e %3$s artes do TCG</string>
+    <string name="credits">Dados das cartas: YGOPRODeck e Yugipedia (textos sob licença CC BY-SA). Valores: MYP Cards (mypcards.com). Leitura de texto: Google ML Kit, que funciona no próprio celular e pode enviar ao Google estatísticas de uso.\n\nAplicativo não oficial, sem ligação com a Konami. Yu-Gi-Oh! é marca da Konami e de Kazuki Takahashi/Shueisha.</string>
+</resources>

@@ -1,0 +1,38 @@
+Common
+Rare
+Super Rare
+Ultra Rare
+Secret Rare
+Ultimate Rare
+Collector's Rare
+Starlight Rare
+Quarter Century Secret Rare
+Platinum Secret Rare
+Prismatic Secret Rare
+Ghost Rare
+Gold Rare
+Gold Secret Rare
+Premium Gold Rare
+Ghost/Gold Rare
+Platinum Rare
+Starfoil Rare
+Mosaic Rare
+Shatterfoil Rare
+Grand Master Rare
+Ultra Rare (Pharaoh's Rare)
+Normal Parallel Rare
+Rare Parallel Rare
+Super Parallel Rare
+Ultra Parallel Rare
+Secret Parallel Rare
+Duel Terminal Normal Parallel Rare
+Duel Terminal Normal Rare Parallel Rare
+Duel Terminal Rare Parallel Rare
+Duel Terminal Super Parallel Rare
+Duel Terminal Ultra Parallel Rare
+Duel Terminal Secret Parallel Rare
+Extra Secret Rare
+Ultra Secret Rare
+Secret Ultra Rare
+Holofoil Rare
+10000 Secret Rare

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O mesmo que backup.xml, para o Android 11 e os anteriores. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="myp.xml" />
+    <exclude domain="file" path="precos.tsv" />
+</full-backup-content>

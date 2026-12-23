@@ -1,0 +1,7 @@
+.gradle/
+build/
+app/build/
+local.properties
+# chave de assinatura: guarde, mas não publique
+*.jks
+keystore.properties

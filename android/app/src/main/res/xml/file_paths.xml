@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-files-path name="colecao" path="." />
+    <files-path name="colecao_interna" path="." />
+    <cache-path name="exportar" path="." />
+</paths>

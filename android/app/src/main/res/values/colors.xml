@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF121216</color>
+    <color name="panel">#FF1C1C22</color>
+    <color name="panel_high">#FF27272F</color>
+    <color name="line">#FF34343E</color>
+    <color name="text">#FFECECF1</color>
+    <color name="muted">#FFA3A3B1</color>
+    <color name="accent">#FFE0A526</color>
+    <color name="on_accent">#FF201600</color>
+    <color name="accent_soft">#FF3A3122</color>
+    <color name="on_accent_soft">#FFFFE2B0</color>
+    <!-- Falta conferir alguma coisa. -->
+    <color name="warn">#FFFF9E6B</color>
+    <color name="on_warn">#FF2B1206</color>
+    <color name="error">#FFFF7A72</color>
+    <color name="scrim">#B3000000</color>
+    <color name="icon_bg">#FF1B1530</color>
+
+    <!-- A cor da moldura de cada tipo de carta. -->
+    <color name="frame_normal">#FFD8B45A</color>
+    <color name="frame_effect">#FFC8743C</color>
+    <color name="frame_ritual">#FF5C8BD9</color>
+    <color name="frame_fusion">#FF9B6BCB</color>
+    <color name="frame_synchro">#FFDADDE4</color>
+    <color name="frame_xyz">#FF60606E</color>
+    <color name="frame_link">#FF2E86D8</color>
+    <color name="frame_spell">#FF1FA492</color>
+    <color name="frame_trap">#FFC0468A</color>
+    <color name="frame_token">#FF8B8D97</color>
+    <color name="frame_skill">#FF3F74B8</color>
+</resources>
