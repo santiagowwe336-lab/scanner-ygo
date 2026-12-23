@@ -259,7 +259,7 @@ public class MainScreenTest extends ScreenTest {
         shot(a, "main_valor");
         assertPanelStill();
         tap(a.findViewById(R.id.price));
-        assertEquals("a página da carta", "android.intent.action.VIEW https://mypcards.com/yugioh/produto/sgx1-enc05", opened());
+        assertEquals("a página da carta", "android.intent.action.VIEW https://mypcards.com/yugioh/produto/" + FakeMyp.id("sgx1-enc05") + "/sgx1-enc05", opened());
         assertEquals("e o valor da coleção", price, ((android.widget.TextView) a.findViewById(R.id.worth)).getText().toString());
 
         save(card(ASH, "RA01-PT008"));
@@ -267,7 +267,7 @@ public class MainScreenTest extends ScreenTest {
         shot(a, "main_valor_faixa");
         assertPanelStill();
         save(library.rules.withLanguage(card(FakeMyp.UTOPIA, "YS11-EN041"), app.ygoscanner.core.Language.PT));
-        until("a de outro idioma", () -> sees(money("3,40") + FakeMyp.SOURCE + ", só em inglês"));
+        until("a de outro idioma", () -> sees(money("3,40") + FakeMyp.SOURCE + ", em inglês"));
         shot(a, "main_valor_idioma");
         assertPanelStill();
         myp.sells("Dark Hole", FakeMyp.used("blmr-en086", "Battles of Legend: Monstrous Revenge", "Dark Hole", "2.50", "MP"));
@@ -275,6 +275,10 @@ public class MainScreenTest extends ScreenTest {
         until("a que ninguém anuncia", () -> sees("Sem anúncio" + FakeMyp.SOURCE));
         assertEquals(money("4,65") + FakeMyp.SOURCE, ((android.widget.TextView) a.findViewById(R.id.worth)).getText().toString());
 
+        save(card(ASH, "MACR-PT036").withRarity("Secret Rare"));
+        until("a que não tem média", () -> sees("Menor preço" + FakeMyp.SOURCE + ": " + money("60,00")));
+        shot(a, "main_sem_media");
+        assertPanelStill();
         save(card(FakeMyp.BLUE)); // falta a edição: não há o que dizer do valor
         assertEquals(View.GONE, a.findViewById(R.id.price).getVisibility());
         library.prices.turn(false);
@@ -286,6 +290,7 @@ public class MainScreenTest extends ScreenTest {
         myp.stock();
         myp.sells("Dark Hole", FakeMyp.product("blmr-en086", "Battles of Legend: Monstrous Revenge", "Dark Hole",
                 "English/Quarter Century Secret Rare/90.00", "Portuguese/Secret Rare/12.00"));
+        myp.average("blmr-en086", "English", "Quarter Century Secret Rare", "NM", "120.00");
         open();
         opened();
         save(card("Dark Hole"));
@@ -297,15 +302,16 @@ public class MainScreenTest extends ScreenTest {
         until("a faixa", () -> sees(money("12,00") + " a " + money("90,00")));
         tap("Português");
         tap("Quarter Century Secret Rare");
-        assertSees(money("90,00"));
+        until("o preço médio", () -> sees(money("120,00")));
         String day = new java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.ROOT).format(new java.util.Date(System.currentTimeMillis()));
-        assertSees("Menor preço à venda no MYP Cards em " + day + ", de uma carta NM em inglês. Não há NM em português.");
+        assertSees("Preço médio no MYP Cards em " + day + ", de uma carta em estado NM em inglês. É a mediana: metade dos anúncios custa mais, e metade custa menos. O site não informa a média da versão igual à sua.");
         shot(a, "editar_valor");
         tap("Ver no MYP Cards");
-        assertEquals("android.intent.action.VIEW https://mypcards.com/yugioh/produto/blmr-en086", opened());
+        assertEquals("android.intent.action.VIEW https://mypcards.com/yugioh/produto/" + FakeMyp.id("blmr-en086") + "/blmr-en086", opened());
         tap("Secret Rare");
-        assertSees(money("12,00"));
-        assertSees("Menor preço à venda no MYP Cards em " + day + ", de uma carta NM.");
+        assertSees("Sem média");
+        assertSees("O MYP Cards não informa o preço médio desta versão. Em " + day + ", à venda: menor " + money("12,00") + ". Ele não entra na soma nem na planilha.");
+        shot(a, "editar_sem_media");
         assertEquals("mudar a raridade ou o idioma não pede outra consulta", Collections.singletonList("Dark Hole"), myp.asked);
     }
 

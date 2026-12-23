@@ -90,19 +90,22 @@
     <string name="range">%1$s a %2$s</string>
     <string name="at_least">a partir de %s</string>
     <string name="no_offer">Sem anúncio</string>
-    <string name="only">só %s</string>
+    <string name="no_average">Sem média</string>
+    <string name="price_lowest">Menor preço no MYP\u00A0Cards: %s</string>
+    <string name="lowest">menor %s</string>
+    <string name="lowest_range">menores preços</string>
+    <string name="only">média %s</string>
     <string name="only_language">em %s</string>
     <string name="only_rarity">como %s</string>
-    <string name="only_used">usada (%s)</string>
+    <string name="only_used">de usada (%s)</string>
     <string name="price_searching">Buscando o valor no MYP Cards…</string>
     <string name="price_offline">Sem internet para buscar o valor.</string>
     <string name="price_limited">O MYP Cards pediu uma pausa. O valor vem em instantes.</string>
     <string name="price_no_answer">O MYP Cards não respondeu. Vou tentar de novo.</string>
-    <string name="value_why">Menor preço à venda no MYP Cards em %1$s, de uma carta %2$s.</string>
-    <string name="value_new">NM</string>
-    <string name="value_new_language">NM em %s</string>
-    <string name="value_no_language">Não há NM em %s.</string>
-    <string name="value_no_new">Não há NM à venda.</string>
+    <string name="value_why">Preço médio no MYP Cards em %1$s, de uma carta %2$s. É a mediana: metade dos anúncios custa mais, e metade custa menos.</string>
+    <string name="value_card">em estado %s</string>
+    <string name="value_other">O site não informa a média da versão igual à sua.</string>
+    <string name="value_lowest">O MYP Cards não informa o preço médio desta versão. Em %1$s, à venda: %2$s. Ele não entra na soma nem na planilha.</string>
     <string name="value_rarity">O anúncio diz %s.</string>
     <string name="value_range">Menores preços de NM no MYP Cards em %s, conforme a coleção ou a raridade.</string>
     <string name="value_none">Em %s não havia uma NM à venda no MYP Cards, nesta edição e raridade.</string>
@@ -112,14 +115,16 @@
 
     <!-- Coleção -->
     <string name="row_no_offer">sem anúncio</string>
+    <string name="row_no_average">sem média</string>
     <string name="row_searching">a buscar</string>
     <plurals name="sum_source">
-        <item quantity="one">%d carta, pelo menor preço no MYP\u00A0Cards</item>
-        <item quantity="many">%d cartas, pelo menor preço no MYP\u00A0Cards</item>
-        <item quantity="other">%d cartas, pelo menor preço no MYP\u00A0Cards</item>
+        <item quantity="one">%d carta, pelo preço médio no MYP\u00A0Cards</item>
+        <item quantity="many">%d cartas, pelo preço médio no MYP\u00A0Cards</item>
+        <item quantity="other">%d cartas, pelo preço médio no MYP\u00A0Cards</item>
     </plurals>
     <string name="sum_ranges">Menores preços no MYP\u00A0Cards</string>
     <string name="sum_out">Fora da soma: %s.</string>
+    <string name="sum_lowest">%d sem média</string>
     <string name="sum_none">%d sem anúncio</string>
     <plurals name="prices_missing">
         <item quantity="one">Buscando o valor de %d carta.</item>
@@ -221,7 +226,7 @@
     <string name="rarity_common">Usar a mais comum</string>
     <string name="rarity_help">A câmera não distingue o brilho da carta. Se escolher a mais comum, corrija as especiais em Editar.</string>
     <string name="prices_on">Buscar no MYP Cards</string>
-    <string name="prices_help">É o menor preço à venda no MYP Cards de uma carta NM (em estado de nova) da mesma edição, raridade e idioma. Para buscá-lo, o app envia ao site só o nome da carta ou o código da edição.</string>
+    <string name="prices_help">É o preço médio (a mediana dos anúncios) no MYP Cards. O site só o informa em uma versão de cada edição; nas outras, o app mostra o menor preço, que fica fora da soma e da planilha. Para buscá-lo, o app envia ao site só o nome da carta, o código da edição ou o número do produto no site.</string>
     <string name="key">Chave de acesso</string>
     <string name="key_none">Sem chave de acesso, a busca faz %1$d consultas por minuto. Com uma, são %2$d. Ela é gratuita: peça no site, com a sua conta do MYP Cards.</string>
     <string name="key_saved">A chave está guardada neste celular e vale a partir da próxima busca.</string>

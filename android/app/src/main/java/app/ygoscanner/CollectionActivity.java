@@ -216,7 +216,7 @@ public final class CollectionActivity extends AppCompatActivity implements Colle
 
     /** Chegou um preço, ou mudou o que falta buscar. */
     private void onPrices(Prices.State s) {
-        boolean finished = prices != null && prices.plan.next != null && s != null && s.plan.next == null;
+        boolean finished = prices != null && !prices.plan.done() && s != null && s.plan.done();
         prices = s;
         adapter.showValues();
         // Na ordem do valor, as cartas só trocam de lugar quando a busca termina, e não sob o dedo da pessoa.

@@ -81,8 +81,10 @@ public abstract class ScreenTest {
 
     /** Um preço que o app já tinha guardado, de tantos milissegundos atrás. offer: "PT\tCommon\t700". Antes de {@link #load}. */
     static void savePrice(String name, long age, String code, String offer) throws Exception {
-        String s = "?\t" + (System.currentTimeMillis() - age) + "\t" + name + "\n=\tyugioh_" + code + "\tX\tx\t" + name
-                + "\thttps://mypcards.com/yugioh/produto/" + code + "\t0\t\n" + offer + "\n.\n";
+        long when = System.currentTimeMillis() - age;
+        String s = "?\t" + when + "\t" + name + "\n=\tyugioh_" + code + "\tX\tx\t" + name
+                + "\thttps://mypcards.com/yugioh/produto/" + FakeMyp.id(code) + "/" + code + "\t0\t\n" + offer + "\n.\n"
+                + "?\t" + when + "\tproduto/" + FakeMyp.id(code) + "\n=\t\t\t\t\t\t0\t\n" + offer + "\n.\n";
         File f = new File(RuntimeEnvironment.getApplication().getFilesDir(), "precos.tsv");
         Files.write(f.toPath(), s.getBytes(StandardCharsets.UTF_8), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
     }

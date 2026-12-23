@@ -31,11 +31,15 @@ import app.ygoscanner.core.Catalog.Edition;
  * guardados os anúncios de todas as edições: corrigir a edição, a raridade ou o idioma não pede outra
  * consulta. Pode ser usado de qualquer thread.
  *
- * Uma consulta é o nome exato da carta, que traz todas as edições dela, ou um código do MYP
- * ("yugioh_lob-en005"), para a edição que não veio pelo nome.
+ * Uma consulta é o nome exato da carta, que traz todas as edições dela, um código do MYP
+ * ("yugioh_lob-en005"), para a edição que não veio pelo nome, ou "produto/123", o preço médio de um produto.
+ *
+ * O valor de uma carta é o preço médio: a mediana dos anúncios. O MYP só a informa numa versão de cada
+ * produto (uma raridade, um idioma e um estado). Para as outras, sobra o menor preço, que não entra em somas.
  */
 public final class PriceBook {
-    private static final String GAME = "yugioh_";
+    private static final String GAME = "yugioh_", PRODUCT = "produto/";
+    private static final Pattern ID = Pattern.compile("/produto/(\\d+)");
     private static final long DAY = 24L * 60 * 60 * 1000;
     /** Um preço mais velho que isto é consultado de novo. */
     public static final long FRESH = 7 * DAY;
@@ -143,9 +147,11 @@ public final class PriceBook {
             POR_BUSCAR,
             /** Ninguém anuncia uma carta assim. */
             SEM_ANUNCIO,
-            /** cents é o preço. */
+            /** cents é o preço médio. */
             PRECO,
-            /** A raridade ou a coleção está em aberto: vai de cents a high. */
+            /** O MYP não informa o preço médio de uma carta assim; cents é o menor preço. */
+            MENOR,
+            /** A raridade ou a coleção está em aberto: os menores preços vão de cents a high. */
             FAIXA
         }
 
@@ -182,12 +188,12 @@ public final class PriceBook {
 
     /** A soma de várias linhas. */
     public static final class Sum {
-        /** Só das linhas com um preço definido. */
+        /** Só das linhas com um preço médio. */
         public final long cents;
-        /** Quantas têm preço, quantas ninguém anuncia, quantas faltam buscar e quantas têm a edição ou a raridade em aberto. */
+        /** Quantas têm preço médio, quantas ninguém anuncia, quantas faltam buscar e quantas têm a edição ou a raridade em aberto. */
         public final int priced, none, waiting, open;
-        /** Das em aberto, quantas têm uma faixa de preços. */
-        public final int ranged;
+        /** Das em aberto, quantas têm uma faixa de preços; e quantas só têm o menor preço. */
+        public final int ranged, lowest;
 
         private Sum(long cents, int[] by) {
             this.cents = cents;
@@ -195,26 +201,45 @@ public final class PriceBook {
             none = by[Value.Kind.SEM_ANUNCIO.ordinal()];
             waiting = by[Value.Kind.POR_BUSCAR.ordinal()];
             ranged = by[Value.Kind.FAIXA.ordinal()];
+            lowest = by[Value.Kind.MENOR.ordinal()];
             open = by[Value.Kind.INDEFINIDO.ordinal()] + ranged;
         }
     }
 
     /** O que falta consultar. */
     public static final class Plan {
-        /** A próxima consulta; null se está tudo em dia. */
-        public final String next;
-        /** É de uma carta que a pessoa está vendo agora. */
-        public final boolean urgent;
+        /** A próxima consulta de anúncios e a próxima de preço médio, que têm limites separados; null se não há. */
+        public final String next, average;
+        /** São de uma carta que a pessoa está vendo agora. */
+        public final boolean urgent, averageUrgent;
         /** Consultas nunca feitas, e as que só precisam ser refeitas porque o preço está velho. */
         public final int missing, old;
         public final Sum sum;
 
-        private Plan(String next, boolean urgent, int missing, int old, Sum sum) {
-            this.next = next;
-            this.urgent = urgent;
+        private Plan(Line ads, Line averages, int missing, int old, Sum sum) {
+            this.next = ads.first();
+            this.urgent = ads.urgent;
+            this.average = averages.first();
+            this.averageUrgent = averages.urgent;
             this.missing = missing;
             this.old = old;
             this.sum = sum;
+        }
+
+        /** Está tudo em dia. */
+        public boolean done() {
+            return next == null && average == null;
+        }
+    }
+
+    /** Uma fila: as que faltam, as de resposta velha e, no fim, as que deram errado. */
+    private static final class Line {
+        String next, oldest, last;
+        boolean urgent;
+        long age = Long.MAX_VALUE;
+
+        String first() {
+            return next != null ? next : oldest != null ? oldest : last;
         }
     }
 
@@ -258,18 +283,61 @@ public final class PriceBook {
             if (link.isEmpty() && !a.products.isEmpty()) link = a.products.get(0).link;
             List<String> known = rules.rarities(one);
             for (String r : wanted(e.rarity, known, a.products)) {
-                Value v = best(a, r, language, known.size() == 1 && known.contains(r));
-                if (v != null) found.add(v);
+                boolean only = known.size() == 1 && known.contains(r);
+                Value v = best(a, r, language, only);
+                if (v == null) continue;
+                if (!open) return average(a, r, language, only, v);
+                found.add(v);
             }
         }
         if (found.isEmpty()) return Value.none(Value.Kind.SEM_ANUNCIO, link, when);
-        if (!open) return found.get(0);
         long low = Long.MAX_VALUE, high = 0;
         for (Value v : found) {
             low = Math.min(low, v.cents);
             high = Math.max(high, v.cents);
         }
         return new Value(Value.Kind.FAIXA, low, high, null, "", "", link, when);
+    }
+
+    /** A consulta do preço médio de um produto, ou null se o link dele não traz o número. */
+    private static String averageOf(Product p) {
+        Matcher m = ID.matcher(p.link);
+        return m.find() ? PRODUCT + m.group(1) : null;
+    }
+
+    /** Os produtos que têm a raridade à venda: só deles vale a pena saber o preço médio. */
+    private static List<Product> selling(List<Product> products, String kind, boolean only) {
+        List<Product> out = new ArrayList<>();
+        for (Product p : products) {
+            boolean sells = only && (p.least > 0 || !p.offers.isEmpty());
+            for (Offer o : p.offers) sells |= o.kind.equals(kind);
+            if (sells) out.add(p);
+        }
+        return out;
+    }
+
+    /** O preço médio mais parecido com a carta; se o MYP não informa um para esta raridade, lowest. */
+    private Value average(Answer a, String rarity, Language language, boolean only, Value lowest) {
+        String kind = kind(rarity);
+        Value best = lowest;
+        int rank = Integer.MAX_VALUE;
+        for (Product p : selling(a.products, kind, only)) {
+            String question = averageOf(p);
+            if (question == null) continue;
+            Answer h = answers.get(question);
+            if (h == null) return Value.none(Value.Kind.POR_BUSCAR, "", 0);
+            for (Product version : h.products)
+                for (Offer o : version.offers) {
+                    boolean same = o.kind.equals(kind);
+                    if (!same && !only) continue;
+                    int r = (same ? 0 : 100) + (o.language == language ? 0 : 10) + (version.condition.isEmpty() ? 0 : 5) + (p.variant ? 1 : 0);
+                    if (r >= rank) continue;
+                    rank = r;
+                    best = new Value(Value.Kind.PRECO, o.cents, o.cents, language == null || o.language == language ? null : o.language,
+                            same ? "" : o.rarity, version.condition, p.link, h.when);
+                }
+        }
+        return best;
     }
 
     /** As raridades que a linha pode ter nesta edição, que tem as known. */
@@ -306,11 +374,11 @@ public final class PriceBook {
                 rank = r;
             }
         if (best != null)
-            return new Value(Value.Kind.PRECO, best.cents, best.cents, language == null || best.language == language ? null : best.language,
+            return new Value(Value.Kind.MENOR, best.cents, best.cents, language == null || best.language == language ? null : best.language,
                     best.kind.equals(kind) ? "" : best.rarity, "", from.link, a.when);
         if (!only) return null;
         for (Product p : a.products) if (p.least > 0 && (from == null || p.least < from.least)) from = p;
-        return from == null ? null : new Value(Value.Kind.PRECO, from.least, from.least, null, "", from.condition, from.link, a.when);
+        return from == null ? null : new Value(Value.Kind.MENOR, from.least, from.least, null, "", from.condition, from.link, a.when);
     }
 
     // ------------------------------------------------------------------ consultas
@@ -318,6 +386,11 @@ public final class PriceBook {
     /** Uma consulta por código, e não pelo nome. */
     public static boolean isCode(String question) {
         return question.startsWith(GAME);
+    }
+
+    /** Uma consulta de preço médio. */
+    public static boolean isAverage(String question) {
+        return question.startsWith(PRODUCT);
     }
 
     /** O endereço da consulta pelo nome não aceita barra: "D/D Savant Kepler" só pode ser achada pelo código. */
@@ -388,6 +461,13 @@ public final class PriceBook {
             Answer a = answers.get(question);
             if (a == null || a.when < since) return question;
         }
+        if (e.code().isEmpty() || Entry.isChoice(e.edition) || Entry.open(e.rarity)) return null; // a faixa não usa o preço médio
+        List<String> known = rules.rarities(e);
+        for (Product p : selling(answer(e).products, kind(e.rarity), known.size() == 1 && known.contains(e.rarity))) {
+            String question = averageOf(p);
+            Answer a = question == null ? null : answers.get(question);
+            if (question != null && (a == null || a.when < since)) return question;
+        }
         return null;
     }
 
@@ -409,32 +489,36 @@ public final class PriceBook {
      */
     public Plan plan(List<Entry> rows, Set<Long> recent, Entry first, long since, Set<String> failed) {
         Set<String> missing = new HashSet<>(), old = new HashSet<>();
-        String next = first == null ? null : ask(first, 0), oldest = null, last = null;
-        if (next != null) missing.add(next);
-        if (failed.contains(next)) {
-            last = next;
-            next = null;
+        Line ads = new Line(), averages = new Line();
+        String now = first == null ? null : ask(first, 0);
+        if (now != null) {
+            missing.add(now);
+            Line line = isAverage(now) ? averages : ads;
+            if (failed.contains(now)) line.last = now;
+            else {
+                line.next = now;
+                line.urgent = true;
+            }
         }
-        boolean urgent = next != null;
-        long age = Long.MAX_VALUE;
         for (int i = rows.size() - 1; i >= 0; i--) {
             Entry e = rows.get(i);
             String question = ask(e, since);
             if (question == null) continue;
             Answer a = answers.get(question);
             boolean seen = !(a == null ? missing : old).add(question);
+            Line line = isAverage(question) ? averages : ads;
             if (failed.contains(question)) {
-                if (last == null) last = question;
+                if (line.last == null) line.last = question;
             } else if (a == null) {
-                if (next != null && (urgent || !recent.contains(e.id))) continue;
-                next = question;
-                urgent = recent.contains(e.id);
-            } else if (!seen && a.when < age) {
-                oldest = question;
-                age = a.when;
+                if (line.next != null && (line.urgent || !recent.contains(e.id))) continue;
+                line.next = question;
+                line.urgent = recent.contains(e.id);
+            } else if (!seen && a.when < line.age) {
+                line.oldest = question;
+                line.age = a.when;
             }
         }
-        return new Plan(next != null ? next : oldest != null ? oldest : last, urgent, missing.size(), old.size(), sum(rows));
+        return new Plan(ads, averages, missing.size(), old.size(), sum(rows));
     }
 
     // ------------------------------------------------------------------ textos
@@ -446,7 +530,7 @@ public final class PriceBook {
         return b.append(',').append(cents / 10 % 10).append(cents % 10).toString();
     }
 
-    /** O valor da linha como vai para a planilha: "1234,56", ou "" se não há um preço definido. */
+    /** O valor da linha como vai para a planilha: "1234,56", ou "" se não há um preço médio. */
     public String cell(Entry e) {
         Value v = value(e);
         return v.kind == Value.Kind.PRECO ? reais(v.cents).replace(".", "") : "";

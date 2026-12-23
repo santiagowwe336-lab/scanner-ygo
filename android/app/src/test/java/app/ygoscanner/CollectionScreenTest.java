@@ -147,18 +147,18 @@ public class CollectionScreenTest extends ScreenTest {
         myp.online = true;
         library.prices.wake();
         sees("a soma", money("8,05")); // 1,25 + 3,40 + 3,40
-        assertSees("3 cartas, pelo menor preço" + FakeMyp.SOURCE);
-        assertSees("Fora da soma: 1 sem anúncio e 3 a conferir.");
+        assertSees("3 cartas, pelo preço médio" + FakeMyp.SOURCE);
+        assertSees("Fora da soma: 1 sem anúncio, 3 a conferir.");
         assertSees("sem anúncio");
-        assertSees("só em inglês");
+        assertSees("média em inglês");
         assertSees(money("22,90") + " a " + money("85,00")); // reimpressão ou original
         shot(a, "colecao_valor");
-        tap("3 cartas, pelo menor preço" + FakeMyp.SOURCE);
+        tap("3 cartas, pelo preço médio" + FakeMyp.SOURCE);
         assertEquals("https://mypcards.com", shadowOf(a).getNextStartedActivity().getDataString());
 
         type("chiron");
         shows(CHIRON);
-        sees("a soma das mostradas", "1 carta, pelo menor preço" + FakeMyp.SOURCE);
+        sees("a soma das mostradas", "1 carta, pelo preço médio" + FakeMyp.SOURCE);
         type("mirror");
         shows(MIRROR);
         sees("sem soma, mas com a fonte dos preços à vista", "Menores preços" + FakeMyp.SOURCE);

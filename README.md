@@ -4,7 +4,7 @@ App Android que escaneia cartas de Yu-Gi-Oh! do TCG pela câmera, uma atrás da 
 planilha com quatro dados de cada carta: **nome, idioma, edição e raridade**. Com internet, traz também o
 **valor estimado** de cada uma, pelos preços do [MYP Cards](https://mypcards.com).
 
-Versão 1.5, com a base de 23/12/2026: 14.402 cartas, 16.851 artes e 41.054 edições.
+Versão 1.6, com a base de 23/12/2026: 14.402 cartas, 16.851 artes e 41.054 edições.
 
 Escanear funciona **sem internet**: a base de cartas e o leitor de texto vão dentro do app. A internet
 serve para buscar os valores, e essa busca pode ser desligada em Ajustes. O leitor de texto do Google
@@ -97,25 +97,29 @@ reimpressão?".
 
 ## Valor estimado
 
-É o **menor preço à venda no MYP Cards de uma carta NM (em estado de nova) da mesma edição, raridade e
-idioma**. Aparece na carta que acabou de ser escaneada, em Editar, na coleção, com a soma no alto, e na
-planilha. Tocar no valor da última carta, ou em "Ver no MYP Cards" em Editar, abre a página dela no site.
+É o **preço médio da carta no MYP Cards**. Aparece na carta que acabou de ser escaneada, em Editar, na
+coleção, com a soma no alto, e na planilha. Tocar no valor da última carta, ou em "Ver no MYP Cards" em
+Editar, abre a página dela no site.
+
+O que o site informa aos apps é a **mediana** dos anúncios: metade custa mais, e metade custa menos. Um
+anúncio fora do comum quase não a muda. Ela pode ser diferente do "Preço médio" escrito na página da carta,
+que o site deixou de informar aos apps em 23/12/2026.
+
+O site só informa a mediana de **uma versão de cada edição**, em geral a mais vendida: uma raridade, um
+idioma e um estado. Quando não é a versão igual à sua, o app avisa:
 
 | O que aparece | O que quer dizer |
 |---|---|
-| R$ 12,50 | o preço de uma igual à sua |
-| R$ 3,40, só em inglês | não há uma NM à venda no idioma da sua: é o preço da que está em outro idioma |
-| R$ 2,50, só usada (MP) | não há uma NM à venda: é a usada mais barata, com o estado entre parênteses |
-| R$ 9,00, só como Parallel Rare | o anúncio diz outra raridade, mas a edição só saiu em uma |
-| R$ 11,00 a R$ 370,00 | a raridade ou a coleção está em aberto: responda, e o valor fica exato |
+| R$ 155,00 | o preço médio de uma igual à sua, em estado de nova (NM) |
+| R$ 59,99, média em inglês | a média é da mesma carta em outro idioma |
+| R$ 0,78, média de usada (SP) | a média é de cartas usadas, com o estado entre parênteses |
+| sem média, menor R$ 11,00 | não há média para a sua raridade: é o menor preço à venda, que fica **fora da soma e da planilha** |
+| R$ 11,00 a R$ 370,00, menores preços | a raridade ou a coleção está em aberto: responda para ter o valor |
 | sem anúncio | não há essa carta à venda no MYP Cards agora |
 | a buscar | o app ainda não consultou |
 
-É uma estimativa: são preços pedidos, não os de vendas feitas, e um anúncio fora do comum muda o valor.
-O "preço médio" do site deixou de ser informado a outros apps em 23/12/2026. Para vê-lo, abra a página da
-carta.
-
-**Quanto demora:** o MYP Cards aceita 10 consultas por minuto, e cada carta diferente é uma. A que você
+**Quanto demora:** o MYP Cards aceita 10 consultas por minuto de cada tipo, e o app faz duas por carta
+diferente, lado a lado: uma acha os anúncios, e a outra, o preço médio. A que você
 acabou de escanear passa na frente. Uma coleção de 100 cartas diferentes leva uns 12 minutos, com o app
 aberto.
 
@@ -128,8 +132,8 @@ relatório.
 Os preços ficam guardados e são consultados de novo depois de 7 dias, ou quando você toca em **Coleção >
 menu > Atualizar valores**.
 
-**O que sai do celular:** só o nome da carta ou o código da edição e, se você usar uma, a sua chave. Tudo
-vai apenas para o MYP Cards. Se não quiser consultar nada, desligue "Buscar no MYP Cards" em **Ajustes**: os
+**O que sai do celular:** só o nome da carta, o código da edição ou o número do produto no site e, se você
+usar uma, a sua chave. Tudo vai apenas para o MYP Cards. Se não quiser consultar nada, desligue "Buscar no MYP Cards" em **Ajustes**: os
 valores e a coluna da planilha somem.
 
 ## Coleção
@@ -150,11 +154,11 @@ A planilha é separada por `;` e abre direto no Excel em português:
 
 | nome | idioma | edicao | raridade | valor_myp |
 |---|---|---|---|---|
-| Dark Magician | Português | LOB-PT005 (Legend of Blue Eyes White Dragon (25th Anniversary Edition)) | Ultra Rare | 100,00 |
+| Dark Magician | Português | LOB-PT005 (Legend of Blue Eyes White Dragon (25th Anniversary Edition)) | Ultra Rare | 155,00 |
 
 - Cada carta é uma linha: 3 cópias são 3 linhas.
-- `valor_myp` é o valor estimado em reais, só o número, para somar no Excel. Fica vazio quando não há um
-  preço definido: edição ou raridade em aberto, carta sem anúncio ou ainda não consultada. Ao importar
+- `valor_myp` é o preço médio em reais, só o número, para somar no Excel. Fica vazio quando não há um:
+  edição ou raridade em aberto, carta sem média, sem anúncio ou ainda não consultada. Ao importar
   uma planilha, o app ignora essa coluna e usa os preços que ele mesmo buscou.
 - O que não foi identificado fica vazio. Uma escolha em aberto aparece como
   "Common / Ultra Rare (escolha)". O app avisa antes de compartilhar uma planilha assim.
@@ -188,8 +192,7 @@ parecida, o que foi lido e por que não bastou. O relatório só sai do celular 
 - Heavy Metalmorph (MZMC) não tem imagem em nenhuma fonte. Ela só é reconhecida pelo texto ou por
   Buscar.
 - 21 edições não têm raridade conhecida nas fontes. Nelas, escolha em Editar.
-- O valor é o de uma carta em estado de nova: o app não avalia o estado da sua, nem se ela é de 1ª
-  edição.
+- O app não avalia o estado da sua carta, nem se ela é de 1ª edição: o valor não leva isso em conta.
 
 ---
 
@@ -239,8 +242,11 @@ do site. Duas regras valem para qualquer mudança no app:
 | `core/PriceBook.java` | guarda as respostas e acha o anúncio que corresponde a cada linha |
 
 A consulta é pelo nome da carta, que traz todas as edições de uma vez. O que o nome não traz é consultado
-pelo código da edição. As respostas ficam em `precos.tsv`, na pasta privada do app; se o arquivo se
-perder, elas são buscadas de novo.
+pelo código da edição. O preço médio é outra consulta, uma por produto (`/produto/{id}/historico`), com
+limite próprio, e só é pedido quando a raridade já está definida.
+
+As respostas ficam em `precos.tsv`, na pasta privada do app; se o arquivo se perder, elas são buscadas de
+novo.
 
 ## Atualizar a base e gerar o APK
 
@@ -295,14 +301,14 @@ O caminho de um quadro da câmera:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover tests    # montagem da base (15 testes)
-cd android; .\gradlew.bat testDebugUnitTest              # reconhecimento, coleção, preços e telas (190 testes)
+cd android; .\gradlew.bat testDebugUnitTest              # reconhecimento, coleção, preços e telas (192 testes)
 ```
 
 Os testes de tela abrem as telas de verdade no PC, com o Robolectric. Com `-Pshots=pasta`, salvam uma
-foto de cada uma. Nenhum teste vai à internet, a não ser com `-Plive`: aí um deles faz três consultas ao
+foto de cada uma. Nenhum teste vai à internet, a não ser com `-Plive`: aí um deles faz quatro consultas ao
 MYP Cards, para ver se a API ainda responde do mesmo jeito.
 
-Medições do reconhecimento, feitas no PC com a versão 1.4 (a 1.5 reconhece do mesmo jeito):
+Medições do reconhecimento, feitas no PC com a versão 1.4 (as seguintes reconhecem do mesmo jeito):
 
 | Medição | Certas | Pergunta entre cartas de arte igual | Não reconhecidas | Erradas |
 |---|---|---|---|---|
@@ -314,7 +320,7 @@ Em 140 leituras simuladas do começo ao fim, com o leitor de texto do Windows no
 saíram completas, 34 perguntaram a edição e nenhuma saiu errada.
 
 Com respostas reais do MYP Cards, em 23/12/2026: os 700 produtos de uma amostra têm a edição na base. De 97
-cartas sorteadas, em português, 65 tinham um anúncio igual, 16 só em outro idioma, 4 só usadas, 11 não
+cartas sorteadas, em português, 65 tinham um anúncio igual (na 1.5, pelo menor preço), 16 só em outro idioma, 4 só usadas, 11 não
 tinham anúncio e 1 só é achada pelo código da edição.
 
 **Falta conferir num celular:** a câmera, a leitura pelo ML Kit, a velocidade real e a busca dos valores. Os

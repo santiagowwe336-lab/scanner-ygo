@@ -41,7 +41,7 @@ public class PricesTest extends ScreenTest {
     }
 
     private void done() throws Exception {
-        until("todos os preços", () -> state != null && state.plan.next == null);
+        until("todos os preços", () -> state != null && state.plan.done());
     }
 
     private void trouble(Prices.Trouble t) throws Exception {
@@ -95,7 +95,7 @@ public class PricesTest extends ScreenTest {
         library.store.add(card(FakeMyp.ASH, "RA01-PT008"));
         nothingElse(3);
         watch();
-        until("a quarta", () -> myp.asked.size() == 4 && state.plan.next == null);
+        until("a quarta", () -> myp.asked.size() == 4 && state.plan.done());
     }
 
     @Test
@@ -126,9 +126,10 @@ public class PricesTest extends ScreenTest {
         assertEquals("a de Chiron é de duas horas atrás: ainda serve", Arrays.asList(FakeMyp.UTOPIA, FakeMyp.MIRROR), myp.asked);
         assertEquals(1040, state.plan.sum.cents);
         assertTrue("a pessoa pediu", prices.refresh());
-        until("a de Chiron", () -> state.plan.sum.cents == 465 && state.plan.next == null);
+        until("a de Chiron", () -> state.plan.sum.cents == 465 && state.plan.done());
         assertEquals(3, myp.asked.size());
         assertFalse(prices.refresh());
+        assertEquals("a de Utopia e a nova de Chiron", 2, myp.averages.size());
         nothingElse(3);
     }
 
@@ -214,6 +215,6 @@ public class PricesTest extends ScreenTest {
         assertEquals(FakeMyp.KEY, myp.key);
         prices.use("");
         library.store.add(card("Dark Hole", "BLMR-EN086"));
-        until("a consulta sem chave", () -> myp.key.isEmpty() && state.keyAccepted == null && state.plan.next == null);
+        until("a consulta sem chave", () -> myp.key.isEmpty() && state.keyAccepted == null && state.plan.done());
     }
 }

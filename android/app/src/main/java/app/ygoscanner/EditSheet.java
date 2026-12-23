@@ -132,7 +132,8 @@ public final class EditSheet extends Sheet {
         ui.value.setVisibility(library.prices.on() ? View.VISIBLE : View.GONE);
         PriceBook.Value v = library.prices.book.value(draft);
         String amount = Ui.amount(requireContext(), v);
-        Ui.textOrGone(ui.amount, v.kind == PriceBook.Value.Kind.SEM_ANUNCIO ? getString(R.string.no_offer) : amount);
+        Ui.textOrGone(ui.amount, v.kind == PriceBook.Value.Kind.SEM_ANUNCIO ? getString(R.string.no_offer)
+                : v.kind == PriceBook.Value.Kind.MENOR ? getString(R.string.no_average) : amount);
         Ui.text(ui.why, why(v));
         ui.page.setVisibility(v.link.isEmpty() ? View.GONE : View.VISIBLE);
         ui.page.setOnClickListener(x -> Ui.open(requireActivity(), v.link));
@@ -146,18 +147,15 @@ public final class EditSheet extends Sheet {
             case INDEFINIDO: return getString(R.string.value_open);
             case POR_BUSCAR: return getString((s == null ? Prices.Trouble.NENHUM : s.trouble).one);
             case SEM_ANUNCIO: return getString(R.string.value_none, day);
+            case MENOR: return getString(R.string.value_lowest, day, Ui.note(requireContext(), v));
             case FAIXA: return getString(R.string.value_range, day);
             default:
         }
         List<String> text = new ArrayList<>();
-        if (!v.condition.isEmpty()) {
-            text.add(getString(R.string.value_why, day, getString(R.string.only_used, v.condition)));
-            text.add(getString(R.string.value_no_new));
-        } else if (v.language == null) text.add(getString(R.string.value_why, day, getString(R.string.value_new)));
-        else {
-            text.add(getString(R.string.value_why, day, getString(R.string.value_new_language, v.language.label.toLowerCase(Locale.ROOT))));
-            text.add(getString(R.string.value_no_language, draft.language.toLowerCase(Locale.ROOT)));
-        }
+        String which = getString(R.string.value_card, v.condition.isEmpty() ? "NM" : v.condition);
+        if (v.language != null) which += " " + getString(R.string.only_language, v.language.label.toLowerCase(Locale.ROOT));
+        text.add(getString(R.string.value_why, day, which));
+        if (v.language != null || !v.condition.isEmpty()) text.add(getString(R.string.value_other));
         if (!v.rarity.isEmpty()) text.add(getString(R.string.value_rarity, v.rarity));
         return String.join(" ", text);
     }

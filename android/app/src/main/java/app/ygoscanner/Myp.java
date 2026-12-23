@@ -34,7 +34,7 @@ final class Myp {
     static final String SITE = "https://mypcards.com", KEY_PAGE = SITE + "/acesso-api";
     /** Consultas por minuto de quem tem uma chave de acesso. */
     static final int KEYED = 60;
-    private static final String API = SITE + "/api/v1/yugioh/";
+    private static final String ROOT = SITE + "/api/v1/", API = ROOT + "yugioh/";
     private static final int CONNECT_TIME = 10_000, READ_TIME = 20_000, MAX_BYTES = 8 << 20;
 
     private Myp() {}
@@ -66,6 +66,7 @@ final class Myp {
 
     /** O endereço de uma consulta de {@link PriceBook}. */
     static String url(String question) {
+        if (PriceBook.isAverage(question)) return ROOT + question + "/historico";
         return PriceBook.isCode(question)
                 ? API + "precos/" + Base64.encodeToString(question.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP)
                 : API + "carta/" + Uri.encode(question);
@@ -77,12 +78,30 @@ final class Myp {
         if (r.status != 200) throw new IOException("resposta " + r.status);
         JSONObject o = new JSONObject(r.body);
         List<PriceBook.Product> out = new ArrayList<>();
-        if (o.has("card_code")) out.add(product(o)); // consulta por código
+        if (o.has("points")) { // consulta de preço médio
+            PriceBook.Product p = average(o);
+            if (p != null) out.add(p);
+        } else if (o.has("card_code")) out.add(product(o)); // consulta por código
         else {
             JSONArray all = o.getJSONArray("cards");
             for (int i = 0; i < all.length(); i++) out.add(product(all.getJSONObject(i)));
         }
         return out;
+    }
+
+    /** A mediana mais recente e a versão a que ela se refere, como o único anúncio de um produto; null se não há. */
+    private static PriceBook.Product average(JSONObject o) throws JSONException {
+        JSONObject v = o.optJSONObject("version");
+        Language l = v == null ? null : PriceBook.language(text(v, "language_name"));
+        JSONArray points = o.getJSONArray("points");
+        for (int i = points.length() - 1; l != null && i >= 0; i--) {
+            long cents = cents(points.getJSONObject(i), "median");
+            if (cents == 0) continue;
+            String condition = text(v, "condition");
+            return new PriceBook.Product("", "", "", "", "", 0, condition.equals("NM") ? "" : condition,
+                    Collections.singletonList(new PriceBook.Offer(l, text(v, "foil_name"), cents)));
+        }
+        return null;
     }
 
     private static PriceBook.Product product(JSONObject o) throws JSONException {
@@ -91,12 +110,12 @@ final class Myp {
         for (int i = 0; i < prices.length(); i++) {
             JSONObject p = prices.getJSONObject(i);
             Language l = PriceBook.language(text(p, "language"));
-            long cents = cents(p);
+            long cents = cents(p, "min_price");
             if (l != null && cents > 0) offers.add(new PriceBook.Offer(l, text(p, "printing"), cents));
         }
         String link = text(o, "link");
         return new PriceBook.Product(o.getString("card_code"), text(o, "edition_code"), text(o, "edition_en"), text(o, "name_en"),
-                link.startsWith(SITE + "/") ? link : SITE, cents(o), text(o, "min_price_condition"), offers);
+                link.startsWith(SITE + "/") ? link : SITE, cents(o, "min_price"), text(o, "min_price_condition"), offers);
     }
 
     private static String text(JSONObject o, String field) {
@@ -104,8 +123,8 @@ final class Myp {
     }
 
     /** "3.50" -> 350; 0 se não há preço. */
-    private static long cents(JSONObject o) throws JSONException {
-        String s = text(o, "min_price");
+    private static long cents(JSONObject o, String field) throws JSONException {
+        String s = text(o, field);
         try {
             return s.isEmpty() ? 0 : new BigDecimal(s).movePointRight(2).longValue();
         } catch (NumberFormatException e) {

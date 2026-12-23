@@ -123,6 +123,6 @@ public class SettingsScreenTest extends ScreenTest {
         tap("Compartilhar relatório");
         Intent send = shadowOf(a).getNextStartedActivity().getParcelableExtra(Intent.EXTRA_INTENT);
         String text = send.getStringExtra(Intent.EXTRA_TEXT);
-        assertTrue(text, text.startsWith("Scanner YGO 1.5, base de ") && text.endsWith("SALVA Dark Hole"));
+        assertTrue(text, text.startsWith("Scanner YGO 1.6, base de ") && text.endsWith("SALVA Dark Hole"));
     }
 }

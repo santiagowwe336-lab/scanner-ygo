@@ -41,7 +41,7 @@ final class TotalAdapter extends RecyclerView.Adapter<TotalAdapter.Holder> {
         this.sum = sum;
         this.state = state;
         boolean before = shown;
-        shown = state != null && (sum.priced + sum.ranged + sum.none > 0 || state.plan.missing + state.plan.old > 0);
+        shown = state != null && (sum.priced + sum.ranged + sum.lowest + sum.none > 0 || state.plan.missing + state.plan.old > 0);
         if (shown && before) notifyItemChanged(0, state);
         else if (shown) notifyItemInserted(0);
         else if (before) notifyItemRemoved(0);
@@ -72,7 +72,7 @@ final class TotalAdapter extends RecyclerView.Adapter<TotalAdapter.Holder> {
     /** De quem são os preços à vista na lista: a API exige que isto esteja sempre escrito. */
     private CharSequence source(Context c) {
         if (sum.priced > 0) return Ui.sourced(c, c.getResources().getQuantityString(R.plurals.sum_source, sum.priced, sum.priced));
-        if (sum.ranged > 0) return Ui.sourced(c, c.getString(R.string.sum_ranges));
+        if (sum.ranged + sum.lowest > 0) return Ui.sourced(c, c.getString(R.string.sum_ranges));
         return sum.none > 0 ? Ui.sourced(c, c.getString(R.string.no_offer) + " " + c.getString(R.string.source)) : "";
     }
 
@@ -80,8 +80,9 @@ final class TotalAdapter extends RecyclerView.Adapter<TotalAdapter.Holder> {
     private String out(Context c) {
         List<String> parts = new ArrayList<>();
         if (sum.none > 0) parts.add(c.getString(R.string.sum_none, sum.none));
+        if (sum.lowest > 0) parts.add(c.getString(R.string.sum_lowest, sum.lowest));
         if (sum.open > 0) parts.add(c.getString(R.string.to_check, sum.open));
-        return parts.isEmpty() ? "" : c.getString(R.string.sum_out, String.join(" e ", parts));
+        return parts.isEmpty() ? "" : c.getString(R.string.sum_out, String.join(", ", parts));
     }
 
     /** O que falta buscar, e em quanto tempo; "" se nada. */

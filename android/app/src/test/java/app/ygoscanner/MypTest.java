@@ -50,6 +50,15 @@ public class MypTest {
         assertEquals("o MYP não tem a carta", 0, Myp.products(reply(404, "{\"error\":\"x\",\"code\":\"card_not_found\",\"status\":404}")).size());
     }
 
+    @Test
+    public void readsTheAverage() throws Exception {
+        assertEquals("https://mypcards.com/api/v1/produto/187044/historico", Myp.url("produto/187044"));
+        String version = "{\"foil_name\":\"Ultra Rare\",\"condition\":\"NM\",\"language_name\":\"Portuguese\"}";
+        assertEquals("o último dia pode vir vazio", 1, Myp.products(reply(200, "{\"version\":" + version + ",\"points\":[{\"median\":155},{\"median\":null}]}")).size());
+        assertEquals(0, Myp.products(reply(200, "{\"version\":null,\"points\":[]}")).size());
+        assertEquals(0, Myp.products(reply(404, "{\"code\":\"product_not_found\"}")).size());
+    }
+
     /** Uma resposta que não é a prometida não pode virar "ninguém anuncia esta carta". */
     @Test
     public void refusesAnythingElse() throws Exception {
@@ -132,8 +141,8 @@ public class MypTest {
     @Test
     public void theRealThingStillAnswersLikeThis() throws Exception {
         assumeTrue(System.getProperty("live") != null);
-        Myp.Web web = Myp.internet(RuntimeEnvironment.getApplication(), "1.5");
-        for (String question : new String[]{"Danger! Nessie!", "yugioh_lob-en005", "yugioh_nao-existe-en999"}) {
+        Myp.Web web = Myp.internet(RuntimeEnvironment.getApplication(), "1.6");
+        for (String question : new String[]{"Danger! Nessie!", "yugioh_lob-en005", "yugioh_nao-existe-en999", "produto/187044"}) {
             Myp.Reply r = web.get(Myp.url(question), "");
             System.out.println(question + ": " + r.status + ", limite " + r.limit + ", sobram " + r.left + ", " + r.body.length() + " letras");
             assertEquals(!question.contains("nao-existe"), !Myp.products(r).isEmpty());

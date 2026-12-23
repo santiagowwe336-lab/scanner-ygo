@@ -59,11 +59,50 @@ public class PriceBookTest {
         book.put(MAGICIAN, NOW, Arrays.asList(products));
     }
 
+    /** O mesmo produto, com o preço médio de uma versão: "PT Common 3.50". */
+    private Product averaged(int id, String version, String condition, Product p) {
+        book.put("produto/" + id, NOW, Collections.singletonList(new Product("", "", "", "", "", 0, condition, product("x", "", "", version).offers)));
+        return numbered(id, p);
+    }
+
+    private static Product numbered(int id, Product p) {
+        return new Product(p.code, p.edition, p.set, p.name, "https://mypcards.com/yugioh/produto/" + id + "/x", p.least, p.condition, p.offers);
+    }
+
+    @Test
+    public void theValueIsTheAverageAndNotTheLowest() {
+        Entry pt = row(MAGICIAN, "Português", "SBC2-PTA01 (" + SBC2 + ")", "Common"), en = row(MAGICIAN, "Inglês", "SBC2-ENA01 (" + SBC2 + ")", "Common"),
+                rare = row(MAGICIAN, "Português", "SBC2-PTA01 (" + SBC2 + ")", "Super Rare");
+        Product ads = product("sbc2-ena01", SBC2, MAGICIAN, "PT Common 3.50", "PT Super Rare 12.00");
+        magician(numbered(7, ads));
+        assertEquals("POR_BUSCAR", value(pt));
+        PriceBook.Plan p = plan(Collections.singletonList(pt));
+        assertNull(p.next);
+        assertEquals("produto/7", p.average);
+        assertFalse(p.done());
+        magician(averaged(7, "PT Common 5.90", "", ads));
+        assertEquals("5,90", value(pt));
+        assertEquals("5,90", book.cell(pt));
+        assertEquals("5,90 em PT", value(en));
+        assertTrue(plan(Arrays.asList(pt, en, rare)).done());
+        assertEquals("a média é de outra raridade", Value.Kind.MENOR, book.value(rare).kind);
+        assertEquals(1200, book.value(rare).cents);
+        assertEquals("o menor preço não vai para a planilha", "", book.cell(rare));
+        PriceBook.Sum sum = book.sum(Arrays.asList(pt, rare));
+        assertEquals("nem para a soma", 590, sum.cents);
+        assertEquals(1, sum.lowest);
+        averaged(7, "PT Common 2.00", "SP", ads);
+        assertEquals("2,00 estado SP", value(pt));
+        book = open(NOW);
+        assertEquals("fica guardado", "2,00 estado SP", value(pt));
+        assertEquals("a raridade em aberto não gasta consulta", true, plan(Collections.singletonList(pt.withRarity(""))).done());
+    }
+
     /** O valor num texto: "8,25", "8,25 em EN", "8,25 raridade Common", "8,25 estado MP", "4,00 a 9,00" ou o que falta. */
     private String value(Entry e) {
         Value v = book.value(e);
         if (v.kind == Value.Kind.FAIXA) return PriceBook.reais(v.cents) + " a " + PriceBook.reais(v.high);
-        if (v.kind != Value.Kind.PRECO) return v.kind.name();
+        if (v.kind != Value.Kind.PRECO && v.kind != Value.Kind.MENOR) return v.kind.name();
         return PriceBook.reais(v.cents) + (v.language == null ? "" : " em " + v.language) + (v.rarity.isEmpty() ? "" : " raridade " + v.rarity)
                 + (v.condition.isEmpty() ? "" : " estado " + v.condition);
     }
@@ -81,7 +120,6 @@ public class PriceBookTest {
         Value v = book.value(row(MAGICIAN, "Português", "SBC2-PTA01 (" + SBC2 + ")", "Common"));
         assertEquals("https://mypcards.com/yugioh/produto/sbc2-ena01", v.link);
         assertEquals(NOW, v.when);
-        assertEquals("1234,50", book.cell(row(MAGICIAN, "Inglês", "SBC2-ENA01 (" + SBC2 + ")", "Super Rare")));
     }
 
     @Test
@@ -193,7 +231,7 @@ public class PriceBookTest {
         assertEquals("a que acabou de entrar", MAGICIAN, p.next);
         assertTrue(p.urgent);
         assertEquals("cada carta uma vez", 3, p.missing);
-        magician(product("ldb-en001", "Legendary Decks B", MAGICIAN, "PT Common 1.00"));
+        magician(averaged(1, "PT Common 1.00", "", product("ldb-en001", "Legendary Decks B", MAGICIAN, "PT Common 0.80")));
         p = plan(rows, 3L);
         assertEquals("depois, da mais nova à mais antiga", "Dark Hole", p.next);
         assertFalse(p.urgent);
@@ -216,7 +254,7 @@ public class PriceBookTest {
         assertEquals("a mais velha", "Wasteland", p.next);
         assertEquals(0, p.missing);
         assertEquals(2, p.old);
-        assertEquals("enquanto isso, vale o preço velho", 200, p.sum.cents);
+        assertEquals("enquanto isso, vale o preço velho", 2, p.sum.lowest);
         assertNull(book.plan(rows, Collections.emptySet(), null, 0, Collections.emptySet()).next);
     }
 
@@ -315,13 +353,13 @@ public class PriceBookTest {
 
     @Test
     public void sortsByValue() {
-        magician(product("sbc2-ena01", SBC2, MAGICIAN, "PT Common 3.50", "PT Super Rare 12.00"));
+        magician(averaged(1, "PT Common 3.50", "", product("sbc2-ena01", SBC2, MAGICIAN, "PT Common 3", "PT Super Rare 12.00")));
         book.put("Dark Hole", NOW, Collections.emptyList());
         List<Entry> rows = Arrays.asList(new Entry(1, MAGICIAN, "Português", "SBC2-PTA01 (" + SBC2 + ")", "Common"),
                 new Entry(2, "Dark Hole", "Inglês", "LOB-EN052 (" + LOB + ")", "Super Rare"),
                 new Entry(3, MAGICIAN, "Português", "SBC2-PTA01 (" + SBC2 + ")", "Super Rare"));
         StringBuilder order = new StringBuilder();
         for (Entry e : EntryQuery.run(rows, rules, book, "", false, EntryQuery.Sort.VALOR)) order.append(e.id);
-        assertEquals("sem valor vai para o fim", "312", order.toString());
+        assertEquals("sem média vai para o fim", "132", order.toString());
     }
 }

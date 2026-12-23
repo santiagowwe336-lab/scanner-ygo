@@ -76,7 +76,8 @@ final class Prices {
     final PriceBook book;
     private final CollectionStore store;
     private final Myp.Web web;
-    private final Pace pace = new Pace();
+    /** O MYP conta o limite de cada tipo de consulta à parte: a dos anúncios e a do preço médio. */
+    private final Pace ads = new Pace(), averages = new Pace();
     private final ScheduledExecutorService thread = Executors.newSingleThreadScheduledExecutor(r -> new Thread(r, "precos"));
     private final MutableLiveData<State> states = new MutableLiveData<State>() {
         @Override
@@ -133,7 +134,8 @@ final class Prices {
     void use(String key) {
         this.key = key;
         keyAccepted = null;
-        pace.reset();
+        ads.reset();
+        averages.reset();
         wake();
     }
 
@@ -146,8 +148,9 @@ final class Prices {
     /** Consulta de novo todos os preços com mais de uma hora. Devolve se há algum. */
     boolean refresh() {
         refreshed = System.currentTimeMillis() - HOUR;
-        boolean any = book.plan(store.entries(), Collections.emptySet(), null, refreshed, Collections.emptySet()).next != null;
-        pace.retry();
+        boolean any = !book.plan(store.entries(), Collections.emptySet(), null, refreshed, Collections.emptySet()).done();
+        ads.retry();
+        averages.retry();
         wake();
         return any;
     }
@@ -188,17 +191,24 @@ final class Prices {
         if (!on || !watched) return -1;
         PriceBook.Plan plan = book.plan(store.entries(), store.added(), edited,
                 Math.max(refreshed, System.currentTimeMillis() - PriceBook.FRESH), failed);
-        if (plan.next == null) return tell(plan, Trouble.NENHUM, -1);
+        if (plan.done()) return tell(plan, Trouble.NENHUM, -1);
         if (!web.online()) return tell(plan, Trouble.SEM_INTERNET, RECHECK);
-        long wait = (long) Math.ceil(pace.wait(seconds(), plan.urgent) * 1000);
+        long one = wait(ads, plan.next, plan.urgent), other = wait(averages, plan.average, plan.averageUrgent);
+        // Podendo as duas, primeiro os anúncios; mas uma consulta que já falhou não passa na frente da outra fila.
+        boolean average = other < one || other == one && failed.contains(plan.next) && !failed.contains(plan.average);
+        long wait = Math.min(one, other);
         tell(plan, trouble, wait);
         if (wait > 0) return wait;
-        trouble = ask(plan.next);
+        trouble = average ? ask(averages, plan.average) : ask(ads, plan.next);
         return 0;
     }
 
+    private static long wait(Pace pace, String question, boolean urgent) {
+        return question == null ? Long.MAX_VALUE : (long) Math.ceil(pace.wait(seconds(), urgent) * 1000);
+    }
+
     private long tell(PriceBook.Plan plan, Trouble trouble, long wait) {
-        states.postValue(new State(plan, trouble, keyAccepted, pace.limit()));
+        states.postValue(new State(plan, trouble, keyAccepted, ads.limit()));
         return wait;
     }
 
@@ -207,7 +217,7 @@ final class Prices {
         return SystemClock.elapsedRealtime() / 1000.0;
     }
 
-    private Trouble ask(String question) {
+    private Trouble ask(Pace pace, String question) {
         String key = this.key;
         try {
             Myp.Reply r = web.get(Myp.url(question), key);
@@ -216,7 +226,8 @@ final class Prices {
                 return Trouble.MUITAS_CONSULTAS;
             }
             if (r.status == 401 || r.status == 403) {
-                pace.refused(seconds());
+                ads.refused(seconds());
+                averages.refused(seconds());
                 return Trouble.RECUSADO;
             }
             List<PriceBook.Product> products = Myp.products(r);
@@ -228,7 +239,8 @@ final class Prices {
         } catch (IOException | JSONException | RuntimeException e) { // SecurityException, se o celular nega a internet ao app
             Log.w(App.TAG, "preços: " + question, e);
             failed.add(question);
-            pace.failed(seconds());
+            ads.failed(seconds());
+            averages.failed(seconds());
             return Trouble.SEM_RESPOSTA;
         }
     }

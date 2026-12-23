@@ -158,6 +158,7 @@ final class CollectionAdapter extends ListAdapter<Entry, CollectionAdapter.Holde
         PriceBook.Value v = prices.on() ? prices.book.value(e) : null;
         String amount = v == null ? "" : Ui.amount(c, v), missing = v == null ? ""
                 : v.kind == PriceBook.Value.Kind.SEM_ANUNCIO ? c.getString(R.string.row_no_offer)
+                : v.kind == PriceBook.Value.Kind.MENOR ? c.getString(R.string.row_no_average)
                 : v.kind == PriceBook.Value.Kind.POR_BUSCAR ? c.getString(R.string.row_searching) : "";
         Ui.textOrGone(ui.price, amount.isEmpty() ? missing : amount);
         ui.price.setTextColor(c.getColor(amount.isEmpty() ? R.color.muted : R.color.text));

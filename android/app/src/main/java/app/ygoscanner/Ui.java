@@ -144,13 +144,24 @@ final class Ui {
         return v.high > v.cents ? c.getString(R.string.range, money(v.cents), money(v.high)) : c.getString(R.string.at_least, money(v.cents));
     }
 
-    /** No que o anúncio é diferente da carta: "só em inglês", "só usada (MP)"; "" se em nada. */
+    /**
+     * No que o preço médio é diferente da carta: "média em inglês", "média de usada (SP)"; "" se em nada. Sem um
+     * preço médio, o menor: "menor R$ 3,40 em inglês".
+     */
     static String note(Context c, PriceBook.Value v) {
+        if (v.kind == PriceBook.Value.Kind.FAIXA) return c.getString(R.string.lowest_range);
+        String what = differences(c, v);
+        if (v.kind == PriceBook.Value.Kind.MENOR) return (c.getString(R.string.lowest, money(v.cents)) + " " + what).trim();
+        return what.isEmpty() ? "" : c.getString(R.string.only, what);
+    }
+
+    /** "de usada (SP), em inglês"; "" se nada. */
+    private static String differences(Context c, PriceBook.Value v) {
         List<String> parts = new ArrayList<>();
+        if (!v.condition.isEmpty()) parts.add(c.getString(R.string.only_used, v.condition));
         if (v.language != null) parts.add(c.getString(R.string.only_language, v.language.label.toLowerCase(Locale.ROOT)));
         if (!v.rarity.isEmpty()) parts.add(c.getString(R.string.only_rarity, v.rarity));
-        if (!v.condition.isEmpty()) parts.add(c.getString(R.string.only_used, v.condition));
-        return parts.isEmpty() ? "" : c.getString(R.string.only, String.join(", ", parts));
+        return String.join(", ", parts);
     }
 
     /** Pinta "MYP Cards" como um link: tocar no texto leva para lá. */
@@ -161,11 +172,12 @@ final class Ui {
         return b;
     }
 
-    /** "R$ 12,50 no MYP Cards, só em inglês", ou por que ainda não há um valor; "" se falta saber a edição. */
+    /** "R$ 12,50 no MYP Cards, em inglês", "Menor preço no MYP Cards: R$ 9,00", ou por que ainda não há um valor; "" se falta saber a edição. */
     static CharSequence price(Context c, PriceBook.Value v, Prices.Trouble trouble) {
         if (v.kind == PriceBook.Value.Kind.INDEFINIDO) return "";
         if (v.kind == PriceBook.Value.Kind.POR_BUSCAR) return c.getString(trouble.one);
-        String amount = amount(c, v), note = note(c, v);
+        if (v.kind == PriceBook.Value.Kind.MENOR) return sourced(c, c.getString(R.string.price_lowest, money(v.cents)));
+        String amount = amount(c, v), note = v.kind == PriceBook.Value.Kind.FAIXA ? "" : differences(c, v);
         SpannableStringBuilder b = sourced(c, (amount.isEmpty() ? c.getString(R.string.no_offer) : amount) + " " + c.getString(R.string.source)
                 + (note.isEmpty() ? "" : ", " + note));
         b.setSpan(new TextAppearanceSpan(c, R.style.Text_Label), 0, amount.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
